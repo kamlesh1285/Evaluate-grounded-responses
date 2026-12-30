@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input ('How do I reset access?'),"overall=PASS, grounded=True","overall=PASS, grounded=True, action=answer",PASS,evidence/run_log.txt (T01)
+T02,Missing or empty input (''),"overall=PASS, action=abstain, grounded=True","overall=PASS, action=abstain, grounded=True",PASS,evidence/run_log.txt (T02)
+T03,Constraint violation (tampered answer marked not grounded),"grounded=False, overall=FAIL","grounded=False, overall=FAIL",PASS,evidence/run_log.txt (T03)
+T04,Changed assistant.py hash rejected,ValueError containing 'hash mismatch',"assistant.py hash mismatch: expected f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161, got 117870c967a3fd1dc129a29b68d8fa991d8358280168355a0de26e63ea7d8913",PASS,evidence/run_log.txt (T04)
+T05,Missing expected value in question file rejected,ValueError containing 'missing value in expected_answer',row 2: missing value in 'expected_answer',PASS,evidence/run_log.txt (T05)
+T06,Reused Task 1/2 question rejected,ValueError containing 'duplicates',row 2: question 'SYNTHETIC-DUP' duplicates supplied-kb CASE-0001,PASS,evidence/run_log.txt (T06)
+T07,Scorer self-tests on hand-made rows (S01-S07),7/7 PASS,7/7 PASS,PASS,evidence/run_log.txt (T07)

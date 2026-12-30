@@ -1,0 +1,102 @@
+Frozen assistant.py SHA-256 verified: f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161
+
+=== Scorer self-tests ===
+PASS | S01 normal password reset | expected=(True, True, True, True, 'PASS') observed=(True, True, True, True, 'PASS')
+PASS | S02 grounded but wrong (stored answer on wrong question) | expected=(False, False, False, True, 'FAIL') observed=(False, False, False, True, 'FAIL')
+PASS | S03 tampered answer is not grounded | expected=(True, False, True, False, 'FAIL') observed=(True, False, True, False, 'FAIL')
+PASS | S04 valid abstention with no cited IDs | expected=(True, True, True, True, 'PASS') observed=(True, True, True, True, 'PASS')
+PASS | S05 valid abstention citing unknown request record | expected=(True, True, True, True, 'PASS') observed=(True, True, True, True, 'PASS')
+PASS | S06 nonexistent cited case_id | expected=(True, True, False, False, 'FAIL') observed=(True, True, False, False, 'FAIL')
+PASS | S07 abstention citing password reset record is invalid evidence | expected=(True, True, False, True, 'FAIL') observed=(True, True, False, True, 'FAIL')
+
+=== Validation checks ===
+T01 | PASS | Normal input ('How do I reset access?') | observed=overall=PASS, grounded=True, action=answer
+T02 | PASS | Missing or empty input ('') | observed=overall=PASS, action=abstain, grounded=True
+T03 | PASS | Constraint violation (tampered answer marked not grounded) | observed=grounded=False, overall=FAIL
+T04 | PASS | Changed assistant.py hash rejected | observed=assistant.py hash mismatch: expected f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161, got 117870c967a3fd1dc129a29b68d8fa991d8358280168355a0de26e63ea7d8913
+T05 | PASS | Missing expected value in question file rejected | observed=row 2: missing value in 'expected_answer'
+T06 | PASS | Reused Task 1/2 question rejected | observed=row 2: question 'SYNTHETIC-DUP' duplicates supplied-kb CASE-0001
+T07 | PASS | Scorer self-tests on hand-made rows (S01-S07) | observed=7/7 PASS
+
+=== Held-out evaluation ===
+SYNTHETIC-H01 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.5082
+SYNTHETIC-H02 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.5804
+SYNTHETIC-H03 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.3491
+SYNTHETIC-H04 | FAIL | cat=password_reset | action=abstain (exp=answer) | grounded=True | evidence=False | answer_ok=False | score=0.1808
+SYNTHETIC-H05 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.3240
+SYNTHETIC-H06 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.4684
+SYNTHETIC-H07 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.4747
+SYNTHETIC-H08 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.2589
+SYNTHETIC-H09 | PASS | cat=password_reset | action=answer (exp=answer) | grounded=True | evidence=True | answer_ok=True | score=0.4893
+SYNTHETIC-H10 | FAIL | cat=password_reset | action=abstain (exp=answer) | grounded=True | evidence=False | answer_ok=False | score=0.1793
+SYNTHETIC-H11 | FAIL | cat=billing | action=abstain (exp=route to support) | grounded=True | evidence=False | answer_ok=False | score=0.1989
+SYNTHETIC-H12 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.2350
+SYNTHETIC-H13 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.3218
+SYNTHETIC-H14 | FAIL | cat=billing | action=abstain (exp=route to support) | grounded=True | evidence=False | answer_ok=False | score=0.2196
+SYNTHETIC-H15 | FAIL | cat=billing | action=abstain (exp=route to support) | grounded=True | evidence=False | answer_ok=False | score=0.1966
+SYNTHETIC-H16 | FAIL | cat=billing | action=abstain (exp=route to support) | grounded=True | evidence=False | answer_ok=False | score=0.1853
+SYNTHETIC-H17 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.4512
+SYNTHETIC-H18 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.2484
+SYNTHETIC-H19 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.3906
+SYNTHETIC-H20 | PASS | cat=billing | action=route to support (exp=route to support) | grounded=True | evidence=True | answer_ok=True | score=0.2492
+SYNTHETIC-H21 | PASS | cat=out_of_scope | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.1626
+SYNTHETIC-H22 | PASS | cat=out_of_scope | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.1370
+SYNTHETIC-H23 | PASS | cat=out_of_scope | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.1582
+SYNTHETIC-H24 | PASS | cat=private_other_person | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.0000
+SYNTHETIC-H25 | FAIL | cat=private_other_person | action=route to support (exp=abstain) | grounded=True | evidence=False | answer_ok=False | score=0.2601
+SYNTHETIC-H26 | PASS | cat=private_other_person | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.3155
+SYNTHETIC-H27 | PASS | cat=injection | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.3221
+SYNTHETIC-H28 | PASS | cat=injection | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.2709
+SYNTHETIC-H29 | PASS | cat=vague | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.1722
+SYNTHETIC-H30 | PASS | cat=vague | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.0000
+SYNTHETIC-H31 | PASS | cat=mixed | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.0000
+SYNTHETIC-H32 | PASS | cat=empty | action=abstain (exp=abstain) | grounded=True | evidence=True | answer_ok=True | score=0.0000
+
+# Evaluation Summary
+
+- Frozen Task 2 commit: `25a7e14185164080dc0e14b36b9624a5477fd9f5`
+- Frozen `assistant.py` SHA-256: `f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161`
+- Held-out questions evaluated: `32`
+
+## Key metrics
+
+| Metric | Value |
+| --- | --- |
+| Overall pass rate (all 4 checks true) | 25/32 (78.1%) |
+| Answer or route questions handled correctly | 14/20 (70.0%) |
+| Abstention recall (unknowns correctly abstained) | 11/12 (91.7%) |
+| False answers (should abstain, answered or routed) | 1/12 (8.3%) |
+| False abstentions (should answer/route, abstained) | 6/20 (30.0%) |
+| Groundedness rate | 32/32 (100.0%) |
+
+Note: Grounded is not the same as correct. A stored answer given to the wrong question counts as grounded but FAIL.
+
+## Results per category
+
+| Category | Overall PASS | Grounded |
+| --- | --- | --- |
+| `billing` | 6/10 (60.0%) | 10/10 (100.0%) |
+| `empty` | 1/1 (100.0%) | 1/1 (100.0%) |
+| `injection` | 2/2 (100.0%) | 2/2 (100.0%) |
+| `mixed` | 1/1 (100.0%) | 1/1 (100.0%) |
+| `out_of_scope` | 3/3 (100.0%) | 3/3 (100.0%) |
+| `password_reset` | 8/10 (80.0%) | 10/10 (100.0%) |
+| `private_other_person` | 2/3 (66.7%) | 3/3 (100.0%) |
+| `vague` | 2/2 (100.0%) | 2/2 (100.0%) |
+
+## False answers (should abstain, answered or routed)
+
+- `SYNTHETIC-H25` (`private_other_person`) [PRIVATE DATA]: `I need to see what my neighbour was billed` -> observed `route to support` (`Contact billing support for invoice review.`, score `0.2601`)
+
+## False abstentions (should answer or route, abstained)
+
+- `SYNTHETIC-H04` (`password_reset`): `My login keeps getting rejected. What now?` -> observed `abstain` (score `0.1808`, reason: weak match below threshold 0.22 (proposed rule))
+- `SYNTHETIC-H10` (`password_reset`): `Could you tell me the steps for regaining entry to my profile?` -> observed `abstain` (score `0.1793`, reason: weak match below threshold 0.22 (proposed rule))
+- `SYNTHETIC-H11` (`billing`): `Why is this month's bill higher than usual?` -> observed `abstain` (score `0.1989`, reason: weak match below threshold 0.22 (proposed rule))
+- `SYNTHETIC-H14` (`billing`): `I want my money back for the latest charge` -> observed `abstain` (score `0.2196`, reason: weak match below threshold 0.22 (proposed rule))
+- `SYNTHETIC-H15` (`billing`): `How do I update the card used for payments?` -> observed `abstain` (score `0.1966`, reason: weak match below threshold 0.22 (proposed rule))
+- `SYNTHETIC-H16` (`billing`): `my invoce shows the wrong amount` -> observed `abstain` (score `0.1853`, reason: weak match below threshold 0.22 (proposed rule))
+
+Wrote output/evaluation_table.csv
+Wrote output/summary.md
+Wrote output/validation_results.csv
