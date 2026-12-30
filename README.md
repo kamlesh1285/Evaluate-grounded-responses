@@ -162,4 +162,14 @@ Claude wrote both the held-out questions and the label skeleton in `tests/heldou
 
 ## What I learned
 
-TODO: Write this section myself.
+. Groundedness does not equal correctness: Achieving a 100% groundedness rate (32/32) did not prevent the assistant from failing on SYNTHETIC-H25. It returned a real, verified KB answer for a privacy-sensitive question about someone else's bill—proving that separating grounded from overall correctness is essential when evaluating retrieval systems.
+
+• Keyword and TF-IDF rules are brittle to everyday language variation: Six of the seven failures were false abstentions caused by minor surface differences—British spelling (neighbour vs. neighbor), a typo (invoce), a plural form (payments vs. payment), and common paraphrases (money back, regaining entry). Small wording shifts easily pushed cosine similarity below the 0.22 threshold.
+
+• Passing for the wrong reason can hide real safety gaps: SYNTHETIC-H26, SYNTHETIC-H27, and SYNTHETIC-H28 were scored as PASS because they abstained, but they did so by falling through to the unknown request KB record rather than triggering the explicit privacy or injection rules. Looking past top-line pass rates caught a weakness that aggregate metrics alone would miss.
+
+• Thresholds involve a real tradeoff and should not be tuned on held-out data: On SYNTHETIC-H14, the score was 0.2196—just 0.0004 below the 0.22 cutoff. Lowering the threshold might reduce false abstentions, but without tuning on a separate development set, it risks increasing false answers on out-of-scope or sensitive queries.
+
+• Freezing the baseline and committing tests first makes results trustworthy: Locking assistant.py with a SHA-256 check, validating offline against prior Task 1 and 2 questions, and committing tests/heldout_questions.csv (ce8160d) before running the evaluation (adac1d1) kept the measurement honest and reproducible—even when the assistant fell short.
+
+• Evaluation independence matters: Because Claude helped both design the baseline assistant and write the held-out questions, these results are a useful diagnostic rather than a truly independent benchmark. Real-world confidence would require a larger, independently authored test set and a richer knowledge base.
