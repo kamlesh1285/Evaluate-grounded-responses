@@ -43,7 +43,8 @@ Groundedness and correctness are reported separately. A stored answer given to t
 ## Held-out question rules
 
 - Columns: `id,category,question,expected_action,expected_answer,expected_case_ids_intent,reason`
-- Written by the user (at least 30 rows labeled `SYNTHETIC`).
+- 32 rows labeled `SYNTHETIC-H01` through `SYNTHETIC-H32`.
+- Authorship and independence note: Claude wrote both the held-out questions and the label skeleton, and the user reviewed the labels. Because Claude also helped design the baseline assistant, this held-out set is **not independent** of the assistant.
 - Duplicate check against `work/prior_questions.csv` normalizes case, whitespace, and trailing punctuation. Empty or whitespace-only questions are allowed once so the user can include an empty-input abstention test.
 - Committed and pushed before the first evaluation run, and not edited after results exist.
 - Private-data false answers are flagged when `category` contains `private`, `privacy`, `other_person`, or `pii` (case-insensitive).
